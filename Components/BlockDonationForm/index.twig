@@ -18,6 +18,15 @@
   'dark-green': 'bg-dark-green text-off-white'
 }[theme] %}
 {% set headingClass = isDark ? 'text-off-white' : 'text-dark-green' %}
+{# Card behind the form ("Text + Form"); must match the form's FundraisingBox CSS
+   (light text → jungle, dark text → warmer-beige). #}
+{% set formCardClasses = {
+  'jungle': 'bg-jungle text-off-white rounded-banner p-sm lg:p-md',
+  'warmer-beige': 'bg-warmer-beige text-dark-brown rounded-banner p-sm lg:p-md',
+  'none': ''
+} %}
+{% set formCard = options.formCard in formCardClasses|keys ? options.formCard : 'jungle' %}
+{% set formCardClass = formCardClasses[formCard] %}
 
 {# embedScript is composed in functions.php from the hash + prepopulation fields. #}
 
@@ -119,11 +128,11 @@
           {% endif %}
         </div>
 
-        {# Form — jungle card; the FundraisingBox form background is made
-           transparent (allowtransparency) so this dark surface shows through
-           behind its translucent fields. #}
+        {# Form card (Options → Form background); the FundraisingBox form
+           background is transparent (allowtransparency) so this surface shows
+           through behind its fields. #}
         <div>
-          <div class="fbox-card bg-jungle text-off-white rounded-banner p-sm lg:p-md">
+          <div class="fbox-card {{ formCardClass }}">
             {{ ui.embed(embedCode, embedScript, formHeight) }}
           </div>
 
