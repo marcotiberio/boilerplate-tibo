@@ -52,7 +52,6 @@
         </video>
       </div>
     {% endif %}
-    {% if showSoundToggle and (videoFile or videoFileMobile) %}
       {# Unmute only the visible video, so the hidden desktop/mobile one stays silent #}
       <button
         type="button"
@@ -80,7 +79,6 @@
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
         </svg>
       </button>
-    {% endif %}
     </div>
   {% endif %}
   <div class="absolute inset-0 z-10 pointer-events-none"></div>
