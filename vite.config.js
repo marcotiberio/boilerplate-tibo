@@ -32,7 +32,9 @@ export default defineConfig(({ mode }) => {
             cert: fs.readFileSync(env.VITE_DEV_SERVER_CERT)
           }
         : false,
-      host: 'localhost' // preserve conflicts with IpV6
+      host: 'localhost', // preserve conflicts with IpV6
+      // Allow the DDEV site to load dev assets (Vite only allows localhost origins by default)
+      cors: { origin: /^https?:\/\/(localhost|127\.0\.0\.1|[\w-]+\.ddev\.site)(:\d+)?$/ }
     },
     build: {
       // generate manifest.json in outDir
