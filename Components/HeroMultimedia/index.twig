@@ -19,34 +19,68 @@
       loading="eager"
     />
   {% endif %}
-  {% if videoFile %}
-    <div class="hidden lgplus:block w-full h-full max-h-[calc(100vh_-_66px)]">
-      <video 
-        class="w-full h-full" 
-        autoplay 
-        muted 
-        loop 
-        playsinline
-        preload="auto"
-        data-video-url="{{ videoFile.url }}">
-        <source src="{{ videoFile.url }}" type="{{ videoFile.mime_type }}">
-        {{ __('Your browser does not support the video tag.', 'flynt') }}
-      </video>
-    </div>
-  {% endif %}
-  {% if videoFileMobile %}
-    <div class="block lgplus:hidden w-full h-full max-h-[calc(100vh_-_55px)]">
-      <video 
-        class="w-full h-full" 
-        autoplay 
-        muted 
-        loop 
-        playsinline
-        preload="auto"
-        data-video-url="{{ videoFileMobile.url }}">
-        <source src="{{ videoFileMobile.url }}" type="{{ videoFileMobile.mime_type }}">
-        {{ __('Your browser does not support the video tag.', 'flynt') }}
-      </video>
+  {% if videoFile or videoFileMobile %}
+    {# Wrapper anchors the sound button to the video, not the text below #}
+    <div class="relative">
+    {% if videoFile %}
+      <div class="hidden lgplus:block w-full h-full max-h-[calc(100vh_-_66px)]">
+        <video 
+          class="w-full h-full" 
+          autoplay 
+          muted 
+          loop 
+          playsinline
+          preload="auto"
+          data-video-url="{{ videoFile.url }}">
+          <source src="{{ videoFile.url }}" type="{{ videoFile.mime_type }}">
+          {{ __('Your browser does not support the video tag.', 'flynt') }}
+        </video>
+      </div>
+    {% endif %}
+    {% if videoFileMobile %}
+      <div class="block lgplus:hidden w-full h-full max-h-[calc(100vh_-_55px)]">
+        <video 
+          class="w-full h-full" 
+          autoplay 
+          muted 
+          loop 
+          playsinline
+          preload="auto"
+          data-video-url="{{ videoFileMobile.url }}">
+          <source src="{{ videoFileMobile.url }}" type="{{ videoFileMobile.mime_type }}">
+          {{ __('Your browser does not support the video tag.', 'flynt') }}
+        </video>
+      </div>
+    {% endif %}
+    {% if showSoundToggle and (videoFile or videoFileMobile) %}
+      {# Unmute only the visible video, so the hidden desktop/mobile one stays silent #}
+      <button
+        type="button"
+        class="absolute bottom-xs right-xs md:bottom-sm md:right-sm z-20 flex items-center justify-center w-12 h-12 rounded-full bg-orange/60 text-white hover:bg-orange/80 transition-colors"
+        x-data="{
+          muted: true,
+          toggle() {
+            this.muted = !this.muted
+            this.$root.closest('flynt-component').querySelectorAll('video').forEach((video) => {
+              video.muted = this.muted || video.offsetParent === null
+              if (!video.muted) video.play()
+            })
+          }
+        }"
+        x-on:click="toggle()"
+        x-bind:aria-pressed="(!muted).toString()"
+        x-bind:aria-label="muted ? '{{ __('Turn sound on', 'flynt')|e('js') }}' : '{{ __('Turn sound off', 'flynt')|e('js') }}'"
+        aria-label="{{ __('Turn sound on', 'flynt') }}">
+        <svg x-show="muted" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+          <path d="m23 9-6 6M17 9l6 6"/>
+        </svg>
+        <svg x-show="!muted" x-cloak class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+      </button>
+    {% endif %}
     </div>
   {% endif %}
   <div class="absolute inset-0 z-10 pointer-events-none"></div>

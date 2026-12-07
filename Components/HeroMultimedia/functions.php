@@ -66,6 +66,14 @@ function getACFLayout()
                 ],
             ],
             [
+                'label' => __('Sound Button', 'flynt'),
+                'name' => 'showSoundToggle',
+                'type' => 'true_false',
+                'instructions' => __('Video autoplays muted. Shows a button that turns the sound on/off. Only enable if the video has audio.', 'flynt'),
+                'default_value' => 0,
+                'ui' => 1,
+            ],
+            [
                 'label' => __('Content', 'flynt'),
                 'name' => 'contentTab',
                 'type' => 'tab',
