@@ -50,7 +50,7 @@
 .content {
   @apply relative;
   @apply z-10;
-  @apply w-full;
+  // No w-full: with content-box it would add the gutters on top of 100% and overflow
   @apply max-w-content;
   @apply mx-auto;
   @apply px-sm;
