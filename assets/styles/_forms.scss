@@ -135,3 +135,37 @@ input:where([type='submit']) {
 .wpcf7 form .wpcf7-response-output {
   margin: 0 !important;
 }
+// Password protected posts (templates/partials/_password-form.twig)
+.passwordForm {
+  @apply flex items-center;
+  min-height: 70vh;
+
+  .content {
+    @apply w-full;
+  }
+}
+
+.passwordForm-box {
+  @apply bg-white p-sm md:p-md;
+  // .content is content-box and children inherit it; reset so the input's padding stays inside 100%
+  box-sizing: border-box;
+}
+
+.passwordForm-input {
+  @apply bg-white text-ink w-full mb-0;
+  border: 1px solid rgb(var(--color-ink-rgb) / 0.3) !important;
+  @apply rounded-button !important;
+  padding: 0.625rem 1rem !important;
+
+  &:focus {
+    border-color: var(--color-forest) !important;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--errorColor) !important;
+  }
+}
+
+.passwordForm-error {
+  color: var(--errorColor);
+}
