@@ -32,7 +32,8 @@ body {
 // Scopes
 
 .single {
-  header {
+  // Hide article-level headers only; the site header stays visible
+  header:not(.siteHeader) {
     @apply hidden;
   }
 

@@ -130,8 +130,9 @@ code {
   word-break: break-word;
 }
 
+// Captions follow the text colour of their section (white on forest, ink on light)
 figcaption {
-  color: var(--black);
+  color: inherit;
   margin-block-start: 0.25rem;
 }
 
@@ -211,5 +212,19 @@ blockquote,
   > h2 + *,
   > h3 + * {
     margin-block-start: 0.5em;
+  }
+}
+
+// "Small Text" format in the editor (<samp>, see inc/tinyMce.php), e.g. jump links:
+// body font, just smaller
+samp {
+  font-family: inherit;
+  font-size: 0.8125em;
+  letter-spacing: normal;
+  line-height: 1.6;
+
+  a {
+    font-family: inherit;
+    font-size: inherit;
   }
 }

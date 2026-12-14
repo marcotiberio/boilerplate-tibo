@@ -4,5 +4,20 @@ flynt-component[name='BlockImageText'] {
     h3 {
       @apply uppercase;
     }
+
+    // Quote: magenta rule above, body size, italic
+    blockquote {
+      @apply border-0 border-t-2 border-magenta mt-sm mx-0 mb-0 pt-xs px-0 pb-0;
+      font-size: inherit;
+      font-style: italic;
+      line-height: inherit;
+
+      p {
+        font-size: inherit;
+        font-style: italic;
+        line-height: inherit;
+        margin: 0;
+      }
+    }
   }
 }

@@ -27,11 +27,11 @@ flynt-component[name='NavigationFooter'] {
     }
   }
 
-  // Forest and sage landscape with contour lines, cut out of the Figma render.
+  // Forest and sage landscape with contour lines (vector from Figma, node 245:4572).
   // url() paths resolve relative to assets/main.scss, which imports this file.
   .navigationFooter-landscape {
-    aspect-ratio: 2360 / 434;
-    background: url('./images/footer-landscape.png') bottom center / 100% auto no-repeat;
+    aspect-ratio: 1229 / 175;
+    background: url('./images/footer-landscape.svg') bottom center / 100% auto no-repeat;
     width: 100%;
   }
 }
