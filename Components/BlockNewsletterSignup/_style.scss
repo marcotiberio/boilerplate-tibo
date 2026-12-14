@@ -1,0 +1,21 @@
+flynt-component[name='BlockNewsletterSignup'] {
+  .newsletterSignup-form {
+    input[type='email'],
+    input[type='text'] {
+      @apply bg-white text-ink w-full mb-0;
+      border: 1px solid transparent !important;
+      background-color: var(--white) !important;
+      padding: 0.625rem 0.75rem !important;
+
+      &:focus {
+        border-color: var(--color-forest) !important;
+      }
+    }
+  }
+
+  // Off-screen, not display:none, so bots still fill it
+  .newsletterSignup-trap {
+    left: -5000px;
+    position: absolute;
+  }
+}

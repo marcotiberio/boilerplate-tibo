@@ -1,0 +1,49 @@
+<flynt-component
+  name="BlockNewsletterSignup"
+  class="section section--{{ options.sectionTheme|default('sage') }}">
+  <div class="content grid grid-cols-1 lg:grid-cols-2 gap-md">
+    <div class="flex flex-col gap-sm">
+      {% if label %}
+        <p class="eyebrow !mb-0">{{ label|e }}</p>
+      {% endif %}
+      {% if title %}
+        <h2 class="!mb-0">{{ title|e }}</h2>
+      {% endif %}
+      {% if contentHtml %}
+        <div class="wysiwyg">{{ contentHtml|e('wp_kses_post') }}</div>
+      {% endif %}
+    </div>
+
+    {% if formAction %}
+      {% set privacyUrl = consent_data().privacyUrl %}
+      {% set signupForm %}
+        <form class="newsletterSignup-form flex flex-col gap-xs" action="{{ formAction|e('esc_url') }}" method="post" target="_blank">
+          <label class="flex flex-col gap-min">
+            <span>{{ labels.email|e }}</span>
+            <input type="email" name="EMAIL" autocomplete="email" required>
+          </label>
+          {% if showFirstName %}
+            <label class="flex flex-col gap-min">
+              <span>{{ labels.firstName|e }}</span>
+              <input type="text" name="FNAME" autocomplete="given-name">
+            </label>
+          {% endif %}
+          {# Mailchimp bot trap, hidden from people and screen readers #}
+          <div class="newsletterSignup-trap" aria-hidden="true">
+            <input type="text" name="{{ honeypotName|e('html_attr') }}" tabindex="-1" value="">
+          </div>
+          <p class="meta !mb-0">
+            {{ labels.privacyNote|e }}
+            {% if privacyUrl %}
+              <a class="underline underline-offset-4 hover:no-underline" href="{{ privacyUrl|e('esc_url') }}">{{ consent_data().labels.privacyLink|e }}</a>
+            {% endif %}
+          </p>
+          <button type="submit" class="button button--magenta w-fit">{{ labels.submit|e }}</button>
+        </form>
+      {% endset %}
+      <div>
+        {% include 'templates/partials/_consent-embed.twig' with { html: signupForm, service: 'Mailchimp' } only %}
+      </div>
+    {% endif %}
+  </div>
+</flynt-component>
