@@ -3,6 +3,7 @@ import './scripts/loadCustomElements'
 import Alpine from 'alpinejs'
 import intersect from '@alpinejs/intersect'
 import FlyntComponent from './scripts/FlyntComponent'
+import registerConsent from '../Components/ConsentBanner/consent'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import 'lazysizes'
@@ -38,6 +39,8 @@ Alpine.data('themeSwitcher', () => ({
     document.documentElement.classList.toggle('dark', this.isDark)
   }
 }))
+
+registerConsent(Alpine)
 
 window.Alpine = Alpine
 Alpine.plugin(intersect)

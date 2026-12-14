@@ -11,6 +11,9 @@
               <a class="meta underline underline-offset-4 hover:no-underline" href="{{ item.link|e('esc_url') }}" {{ item.target == '_blank' ? 'target="_blank" rel="noopener noreferrer"' }}>{{ item.title|e }}</a>
             </li>
           {% endfor %}
+          <li x-data>
+            <button type="button" class="meta underline underline-offset-4 hover:no-underline bg-transparent border-0 p-0 cursor-pointer text-current text-left" @click="$dispatch('cbf-consent-open')">{{ consent_data().labels.footerLink|e }}</button>
+          </li>
         </ul>
       </nav>
     {% endif %}

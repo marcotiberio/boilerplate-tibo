@@ -1,4 +1,5 @@
 <div class="video-wrapper w-full h-full">
+    {% set vimeoEmbed %}
     {% if item.videoIDLandscape %}
       <div style="padding:62.5% 0 0 0;position:relative;">
     {% endif %}
@@ -12,7 +13,8 @@
     {% if item.videoIDPortrait %}
       </div>
     {% endif %}
-    <script src="https://player.vimeo.com/api/player.js"></script>
+    {% endset %}
+    {% include 'templates/partials/_consent-embed.twig' with { html: vimeoEmbed, service: 'Vimeo' } only %}
     {# <div class="video" data-video-size="{{ options.size }}">
       <div data-ref="videoPlayer" class="video-player w-full mx-auto" data-state="isLoaded">
         {{ item.oembed }}

@@ -1,0 +1,50 @@
+<flynt-component
+  name="ConsentBanner"
+  class="consentBanner bg-white text-ink"
+  data-consent-version="{{ version }}"
+  x-data="consentBanner(['external'])"
+  x-show="open"
+  x-cloak
+  x-transition.opacity
+  @cbf-consent-open.window="show()"
+  role="region"
+  aria-labelledby="consentBanner-title">
+  <div class="consentBanner-panel content py-sm">
+    <h2 id="consentBanner-title" x-ref="title" tabindex="-1" class="consentBanner-title !mb-xs">{{ labels.title|e }}</h2>
+    <div class="wysiwyg consentBanner-intro">{{ labels.introHtml|e('wp_kses_post') }}</div>
+
+    <div x-show="expanded" class="consentBanner-categories flex flex-col gap-xs mt-sm">
+      <label class="consentBanner-category">
+        <input type="checkbox" checked disabled>
+        <span>
+          <strong>{{ labels.necessaryTitle|e }}</strong><br>
+          {{ labels.necessaryText|e }}
+        </span>
+      </label>
+      <label class="consentBanner-category">
+        <input type="checkbox" x-model="choices.external">
+        <span>
+          <strong>{{ labels.externalTitle|e }}</strong><br>
+          {{ labels.externalText|e }}
+        </span>
+      </label>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-xs mt-sm">
+      {# Accept and reject share the same weight on purpose: no nudging #}
+      <button type="button" class="button button--forest" @click="acceptAll()">{{ labels.acceptAll|e }}</button>
+      <button type="button" class="button button--forest" @click="rejectAll()">{{ labels.rejectAll|e }}</button>
+      <button type="button" class="button button--outline" x-show="!expanded" @click="expanded = true">{{ labels.settings|e }}</button>
+      <button type="button" class="button button--outline" x-show="expanded" @click="saveSelection()">{{ labels.save|e }}</button>
+
+      <span class="consentBanner-links meta flex gap-xs md:ml-auto">
+        {% if privacyUrl %}
+          <a class="underline underline-offset-4 hover:no-underline" href="{{ privacyUrl|e('esc_url') }}">{{ labels.privacyLink|e }}</a>
+        {% endif %}
+        {% if imprintUrl %}
+          <a class="underline underline-offset-4 hover:no-underline" href="{{ imprintUrl|e('esc_url') }}">{{ labels.imprintLink|e }}</a>
+        {% endif %}
+      </span>
+    </div>
+  </div>
+</flynt-component>

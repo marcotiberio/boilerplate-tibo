@@ -1,0 +1,21 @@
+{#
+  Renders third-party HTML (iframe, form) only after consent.
+  Params: html (required), service (provider name), category (default 'external').
+  Inside <template> the markup is inert: nothing is requested until Alpine inserts it.
+#}
+{% set consent = consent_data() %}
+<div class="consentEmbed" x-data="consentGate('{{ category|default('external')|e('html_attr') }}')" @cbf-consent-updated.window="sync()">
+  <template x-if="granted">
+    <div class="consentEmbed-content">{{ html }}</div>
+  </template>
+  <div class="consentEmbed-placeholder" x-show="!granted">
+    <p>{{ consent.labels.placeholderText|replace({ '%service%': service|default('einem externen Anbieter') })|e }}</p>
+    <div class="flex flex-wrap items-center gap-xs">
+      <button type="button" class="button button--forest" @click="allow()">{{ consent.labels.placeholderButton|e }}</button>
+      <button type="button" class="meta underline underline-offset-4 hover:no-underline bg-transparent border-0 p-0 cursor-pointer text-current" @click="openSettings()">{{ consent.labels.footerLink|e }}</button>
+      {% if consent.privacyUrl %}
+        <a class="meta underline underline-offset-4 hover:no-underline" href="{{ consent.privacyUrl|e('esc_url') }}">{{ consent.labels.privacyLink|e }}</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
