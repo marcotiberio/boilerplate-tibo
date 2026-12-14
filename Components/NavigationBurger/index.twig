@@ -42,6 +42,23 @@
               </div>
             {% endif %}
           {% endfor %}
+          {% set languages = language_switcher() %}
+          {% if languages %}
+            {# Mobile language switch: all languages in a row, current one marked #}
+            <ul class="languageSwitcher-row list-none p-0 m-0 mt-xs flex flex-row gap-sm" data-no-translation>
+              {% for language in [languages.current]|merge(languages.others) %}
+                <li>
+                  <a
+                    class="link font-menu {{ loop.first ? 'underline underline-offset-4' : 'no-underline' }}"
+                    href="{{ language.url|e('esc_url') }}"
+                    hreflang="{{ language.lang|e('html_attr') }}"
+                    lang="{{ language.lang|e('html_attr') }}"
+                    title="{{ language.name|e('html_attr') }}"
+                    {{ loop.first ? 'aria-current="true"' }}>{{ language.label|e }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
         </div>
 
         {# Footer Links Section #}

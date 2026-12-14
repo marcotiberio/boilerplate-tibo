@@ -163,4 +163,69 @@ flynt-component {
     justify-content: flex-start;
     width: auto;
   }
+
+  // Dropdowns: white panel hanging off the header, text aligned with the parent item
+  .menu.submenu {
+    @apply bg-white gap-xs py-xs pl-sm pr-md -ml-sm;
+    border-radius: 0 0 var(--radius-dropdown) var(--radius-dropdown);
+    min-width: 0;
+    width: max-content;
+    z-index: 50;
+
+    .item {
+      margin-bottom: 0;
+    }
+
+    // Invisible bridge over the gap to the parent link, so the panel stays open on the way down
+    &::before {
+      content: '';
+      height: theme('spacing.sm');
+      inset-inline: 0;
+      position: absolute;
+      top: calc(-1 * theme('spacing.sm'));
+    }
+  }
+
+  // CSS fallback: keep the panel open while the pointer is anywhere on the item
+  @screen lg {
+    .open-submenu:hover > .menu.submenu {
+      display: flex !important;
+    }
+  }
+}
+
+// Language switch next to the CTA, uses the same dropdown panel as the menus
+.languageSwitcher {
+  // Invisible bridge over the gap to the panel, so hover doesn't drop on the way down
+  &::after {
+    content: '';
+    height: theme('spacing.sm');
+    inset-inline: 0;
+    position: absolute;
+    top: 100%;
+  }
+
+  &-toggle {
+    font-family: var(--primary-font-family, sans-serif);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  &-chevron {
+    transition: transform 0.2s ease;
+
+    [aria-expanded='true'] > & {
+      transform: rotate(180deg);
+    }
+  }
+
+  .submenu {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin-top: 0;
+    position: absolute;
+    top: 100%;
+  }
 }

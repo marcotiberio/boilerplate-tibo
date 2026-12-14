@@ -1,0 +1,36 @@
+{# Header language switch: current language on top, the other languages in a dropdown.
+   data-no-translation stops TranslatePress from rewriting the links into the current language. #}
+{% set languages = language_switcher() %}
+{% if languages %}
+  <div
+    x-data="{ open: false }"
+    @mouseenter="open = true"
+    @mouseleave="open = false"
+    @keydown.escape="open = false"
+    class="languageSwitcher relative"
+    data-no-translation>
+    <button
+      type="button"
+      class="languageSwitcher-toggle font-bodyMenu flex items-center gap-[0.35em] bg-transparent border-0 p-0 cursor-pointer text-current"
+      @click="open = !open"
+      :aria-expanded="open.toString()"
+      aria-expanded="false"
+      aria-controls="languageSwitcher-list"
+      aria-label="{{ languages.current.name|e('html_attr') }}">
+      <span lang="{{ languages.current.lang|e('html_attr') }}">{{ languages.current.label|e }}</span>
+      <svg class="languageSwitcher-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <ul
+      id="languageSwitcher-list"
+      class="menu submenu languageSwitcher-list"
+      x-cloak
+      x-show="open"
+      @click.outside="open = false">
+      {% for language in languages.others %}
+        <li class="item">
+          <a class="link font-bodyMenu no-underline hover:underline underline-offset-[5px] text-current" href="{{ language.url|e('esc_url') }}" hreflang="{{ language.lang|e('html_attr') }}" lang="{{ language.lang|e('html_attr') }}" title="{{ language.name|e('html_attr') }}">{{ language.label|e }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}

@@ -27,19 +27,19 @@
       </div>
     {% endif %}
 
-    {% if instagramUrl or linkedinUrl %}
+    {% if linkedinUrl or instagramUrl %}
       <ul class="list-none p-0 m-0 flex flex-row gap-xs md:justify-end md:items-start">
-        {% if instagramUrl %}
-          <li>
-            <a class="navigationFooter-social" href="{{ instagramUrl|e('esc_url') }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              {% include 'assets/icons/instagram.svg' ignore missing %}
-            </a>
-          </li>
-        {% endif %}
         {% if linkedinUrl %}
           <li>
             <a class="navigationFooter-social" href="{{ linkedinUrl|e('esc_url') }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               {% include 'assets/icons/linkedin.svg' ignore missing %}
+            </a>
+          </li>
+        {% endif %}
+        {% if instagramUrl %}
+          <li>
+            <a class="navigationFooter-social" href="{{ instagramUrl|e('esc_url') }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              {% include 'assets/icons/instagram.svg' ignore missing %}
             </a>
           </li>
         {% endif %}
