@@ -12,4 +12,25 @@ flynt-component[name='ListingEvents'] {
     font-weight: 700;
     line-height: 1.2;
   }
+
+  // No events planned: sage box with calendar icon and newsletter button
+  .listingEvents-empty {
+    @apply px-sm py-md;
+
+    @screen md {
+      @apply px-lg py-lg;
+    }
+
+    p {
+      font-size: inherit;
+      line-height: 1.6;
+      max-width: none;
+    }
+  }
+
+  .listingEvents-emptyIcon {
+    display: block;
+    height: 3rem;
+    width: 3rem;
+  }
 }

@@ -8,6 +8,7 @@ use Flynt\Utils\Options;
 
 const POST_TYPE = 'tribe_events';
 const FORMAT_TAXONOMY = 'tribe_events_cat';
+const ATTENDANCE_TAXONOMY = 'event-attendance';
 
 add_filter('Flynt/addComponentData?name=ListingEvents', function ($data) {
     $mode = $data['mode'] ?? 'teaser';
@@ -29,6 +30,7 @@ add_filter('Flynt/addComponentData?name=ListingEvents', function ($data) {
     $data['items'] = array_map(function ($event) use ($labels) {
         $id = $event->ID;
         $format = Listings\getPostTerms($id, FORMAT_TAXONOMY);
+        $attendance = Listings\getPostTerms($id, ATTENDANCE_TAXONOMY);
         $place = function_exists('tribe_get_city') ? tribe_get_city($id) : '';
         if (empty($place) && function_exists('tribe_get_venue')) {
             $place = tribe_get_venue($id);
@@ -45,6 +47,7 @@ add_filter('Flynt/addComponentData?name=ListingEvents', function ($data) {
             'excerpt' => Listings\getExcerpt($id, 25),
             'filterTerms' => [
                 'format' => $format['slugs'],
+                'attendance' => $attendance['slugs'],
             ],
         ];
     }, $events);
@@ -52,7 +55,19 @@ add_filter('Flynt/addComponentData?name=ListingEvents', function ($data) {
     if ($mode === 'archive') {
         $data['filterGroups'] = [
             Listings\getFilterGroup(FORMAT_TAXONOMY, 'format', $labels['filterFormat'] ?? ''),
+            Listings\getFilterGroup(ATTENDANCE_TAXONOMY, 'attendance', $labels['filterAttendance'] ?? ''),
         ];
+    }
+
+    // Empty state links to the newsletter: the link set in the labels, else the /newsletter/ page
+    $data['emptyLink'] = $labels['emptyLink'] ?? null;
+    if (empty($data['emptyLink']['url'])) {
+        $newsletter = get_page_by_path('newsletter');
+        $data['emptyLink'] = $newsletter ? [
+            'url' => get_permalink($newsletter),
+            'title' => $labels['emptyLinkTitle'] ?? '',
+            'target' => '',
+        ] : null;
     }
 
     return $data;
@@ -71,6 +86,7 @@ function getACFLayout()
                 'placement' => 'top',
                 'endpoint' => 0,
             ],
+            FieldVariables\getLabel(),
             [
                 'label' => __('Title', 'flynt'),
                 'name' => 'title',
@@ -183,6 +199,14 @@ Options::addTranslatable('ListingEvents', [
                 'wrapper' => ['width' => 25],
             ],
             [
+                'label' => __('Filter: Online / On site', 'flynt'),
+                'name' => 'filterAttendance',
+                'type' => 'text',
+                'default_value' => 'Online / vor Ort',
+                'required' => 1,
+                'wrapper' => ['width' => 25],
+            ],
+            [
                 'label' => __('Filter: All', 'flynt'),
                 'name' => 'filterAll',
                 'type' => 'text',
@@ -191,12 +215,48 @@ Options::addTranslatable('ListingEvents', [
                 'wrapper' => ['width' => 25],
             ],
             [
-                'label' => __('No Events', 'flynt'),
+                'label' => __('Filter: Toggle', 'flynt'),
+                'instructions' => __('Button that opens the filters.', 'flynt'),
+                'name' => 'filterToggle',
+                'type' => 'text',
+                'default_value' => 'Filter',
+                'required' => 1,
+                'wrapper' => ['width' => 25],
+            ],
+            [
+                'label' => __('No Events (filtered)', 'flynt'),
+                'instructions' => __('Shown when the filters match no event.', 'flynt'),
                 'name' => 'noResults',
                 'type' => 'text',
                 'default_value' => 'Zurzeit sind keine Veranstaltungen geplant.',
                 'required' => 1,
                 'wrapper' => ['width' => 100],
+            ],
+            [
+                'label' => __('No Events: Text', 'flynt'),
+                'instructions' => __('Box shown when no events are planned at all.', 'flynt'),
+                'name' => 'emptyText',
+                'type' => 'textarea',
+                'rows' => 2,
+                'new_lines' => '',
+                'default_value' => 'Gerade steht nichts im Kalender. Tragt euch in den Newsletter ein, dann erfahrt ihr als Erste von neuen Terminen.',
+                'required' => 1,
+                'wrapper' => ['width' => 50],
+            ],
+            [
+                'label' => __('No Events: Button label', 'flynt'),
+                'instructions' => __('Links to the page set below, else to /newsletter/.', 'flynt'),
+                'name' => 'emptyLinkTitle',
+                'type' => 'text',
+                'default_value' => 'Newsletter abonnieren',
+                'wrapper' => ['width' => 25],
+            ],
+            [
+                'label' => __('No Events: Button link', 'flynt'),
+                'name' => 'emptyLink',
+                'type' => 'link',
+                'return_format' => 'array',
+                'wrapper' => ['width' => 25],
             ],
         ],
     ],

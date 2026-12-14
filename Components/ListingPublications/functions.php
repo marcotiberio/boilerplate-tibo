@@ -9,6 +9,11 @@ use Timber\Timber;
 
 const POST_TYPE = 'post';
 
+// Filter chips in a fixed order, empty terms included, so the filter row stays the same as content grows
+const TYPE_ORDER = ['studien', 'positionen-stellungnahmen', 'abschlussberichte', 'leitfaeden', 'rueckblicke'];
+const TOPIC_ORDER = ['bau', 'biooekonomie', 'kunststoff', 'rohstoffe', 'stadt-region', 'unternehmenspraxis'];
+const AUDIENCE_ORDER = ['kommunen', 'unternehmen', 'land-politik'];
+
 add_filter('Flynt/addComponentData?name=ListingPublications', function ($data) {
     $mode = $data['mode'] ?? 'teaser';
     $ids = Listings\getPostIds(POST_TYPE, $mode, $data['source'] ?? 'latest', $data['publications'] ?? []);
@@ -17,6 +22,7 @@ add_filter('Flynt/addComponentData?name=ListingPublications', function ($data) {
     $data['items'] = array_map(function ($id) use ($labels) {
         $type = Listings\getPostTerms($id, 'category');
         $audience = Listings\getPostTerms($id, 'audience');
+        $topic = Listings\getPostTerms($id, 'publication-topic');
         $year = get_field('publicationYear', $id);
         $pdf = get_field('publicationPdf', $id);
         $thumbnailId = get_post_thumbnail_id($id);
@@ -31,14 +37,16 @@ add_filter('Flynt/addComponentData?name=ListingPublications', function ($data) {
             'excerpt' => Listings\getExcerpt($id, 20),
             'filterTerms' => [
                 'type' => $type['slugs'],
+                'topic' => $topic['slugs'],
                 'audience' => $audience['slugs'],
             ],
         ];
     }, $ids);
 
     $data['filterGroups'] = $mode === 'archive' ? [
-        Listings\getFilterGroup('category', 'type', $labels['filterType'] ?? ''),
-        Listings\getFilterGroup('audience', 'audience', $labels['filterAudience'] ?? ''),
+        Listings\getFilterGroup('category', 'type', $labels['filterType'] ?? '', TYPE_ORDER),
+        Listings\getFilterGroup('publication-topic', 'topic', $labels['filterTopic'] ?? '', TOPIC_ORDER),
+        Listings\getFilterGroup('audience', 'audience', $labels['filterAudience'] ?? '', AUDIENCE_ORDER),
     ] : [];
 
     return $data;
@@ -57,6 +65,7 @@ function getACFLayout()
                 'placement' => 'top',
                 'endpoint' => 0,
             ],
+            FieldVariables\getLabel(),
             [
                 'label' => __('Title', 'flynt'),
                 'name' => 'title',
@@ -197,7 +206,15 @@ Options::addTranslatable('ListingPublications', [
                 'label' => __('Filter: Type', 'flynt'),
                 'name' => 'filterType',
                 'type' => 'text',
-                'default_value' => 'Typ',
+                'default_value' => 'Art',
+                'required' => 1,
+                'wrapper' => ['width' => 25],
+            ],
+            [
+                'label' => __('Filter: Topic', 'flynt'),
+                'name' => 'filterTopic',
+                'type' => 'text',
+                'default_value' => 'Thema',
                 'required' => 1,
                 'wrapper' => ['width' => 25],
             ],
@@ -205,7 +222,16 @@ Options::addTranslatable('ListingPublications', [
                 'label' => __('Filter: Audience', 'flynt'),
                 'name' => 'filterAudience',
                 'type' => 'text',
-                'default_value' => 'Zielgruppe',
+                'default_value' => 'Besonders interessant für',
+                'required' => 1,
+                'wrapper' => ['width' => 25],
+            ],
+            [
+                'label' => __('Filter: Toggle', 'flynt'),
+                'instructions' => __('Button that opens the filters.', 'flynt'),
+                'name' => 'filterToggle',
+                'type' => 'text',
+                'default_value' => 'Filter',
                 'required' => 1,
                 'wrapper' => ['width' => 25],
             ],

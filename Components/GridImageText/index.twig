@@ -8,7 +8,7 @@
   name="GridImageText"
   class="section section--{{ options.sectionTheme|default('mist') }} {{ options.decoration == 'topo' ? 'decoration--topo' }}">
   <div class="content">
-    {% include 'templates/partials/_heading.twig' with { title: headlineTitle, description: intro } only %}
+    {% include 'templates/partials/_heading.twig' with { label: label, title: headlineTitle, description: intro } only %}
     {% if items %}
       <ul class="grid grid-cols-1 {{ columnClasses[options.gridColumns|default('4')] }} {{ isCards ? 'gap-sm' : 'gap-md' }} list-none p-0 m-0">
         {% for item in items %}

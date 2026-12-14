@@ -15,6 +15,9 @@
       <p class="meta !mb-0">{{ meta|e }}</p>
     {% endif %}
     <h3 class="!mb-0">{{ title|e }}</h3>
+    {% if keyFigure %}
+      <p class="card-keyFigure !mb-0">{{ keyFigure|e }}</p>
+    {% endif %}
     {% if excerpt %}
       <p class="!mb-0">{{ excerpt|e }}</p>
     {% endif %}

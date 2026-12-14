@@ -43,6 +43,7 @@ function getACFLayout()
                 'placement' => 'top',
                 'endpoint' => 0,
             ],
+            FieldVariables\getLabel(),
             [
                 'label' => __('Heading above', 'flynt'),
                 'instructions' => __('Optional full-width heading above image and text.', 'flynt'),

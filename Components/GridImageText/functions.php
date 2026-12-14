@@ -17,6 +17,7 @@ function getACFLayout()
                 'placement' => 'top',
                 'endpoint' => 0,
             ],
+            FieldVariables\getLabel(),
             [
                 'label' => __('Title', 'flynt'),
                 'name' => 'headlineTitle',

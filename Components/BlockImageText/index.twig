@@ -2,7 +2,7 @@
   name="BlockImageText"
   class="section section--{{ options.sectionTheme|default('mist') }} {{ options.decoration == 'topo' ? 'decoration--topo' }}">
   <div class="content">
-    {% include 'templates/partials/_heading.twig' with { title: title } only %}
+    {% include 'templates/partials/_heading.twig' with { label: label, title: title } only %}
     <div class="flex flex-col {{ imagePosition == 'right' ? 'lg:flex-row-reverse' : 'lg:flex-row' }} gap-md lg:gap-lg items-center">
       {% if image %}
         <figure class="w-full lg:w-1/2 m-0">

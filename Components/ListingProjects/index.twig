@@ -2,10 +2,10 @@
   name="ListingProjects"
   class="section section--{{ options.sectionTheme|default('mist') }} {{ options.decoration == 'topo' ? 'decoration--topo' }}">
   <div class="content" {% include 'templates/partials/_filter-scope.twig' %}>
-    {% include 'templates/partials/_heading.twig' with { title: title } only %}
+    {% include 'templates/partials/_heading.twig' with { label: label, title: title, description: description } only %}
 
     {% if filterGroups %}
-      {% include 'templates/partials/_filter-chips.twig' with { groups: filterGroups, allLabel: labels.filterAll } only %}
+      {% include 'templates/partials/_filter-chips.twig' with { groups: filterGroups, allLabel: labels.filterAll, toggleLabel: labels.filterToggle } only %}
     {% endif %}
 
     {% if items %}

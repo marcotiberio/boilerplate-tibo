@@ -2,10 +2,10 @@
   name="ListingEvents"
   class="section section--{{ options.sectionTheme|default('mist') }} {{ options.decoration == 'topo' ? 'decoration--topo' }}">
   <div class="content" {% include 'templates/partials/_filter-scope.twig' %}>
-    {% include 'templates/partials/_heading.twig' with { title: title } only %}
+    {% include 'templates/partials/_heading.twig' with { label: label, title: title } only %}
 
-    {% if filterGroups %}
-      {% include 'templates/partials/_filter-chips.twig' with { groups: filterGroups, allLabel: labels.filterAll } only %}
+    {% if filterGroups and items %}
+      {% include 'templates/partials/_filter-chips.twig' with { groups: filterGroups, allLabel: labels.filterAll, toggleLabel: labels.filterToggle } only %}
     {% endif %}
 
     {% if items %}
@@ -37,7 +37,13 @@
         <p class="mt-sm" x-cloak x-show="{{ items|map(i => i.filterTerms)|json_encode|e('html_attr') }}.every(t => !matches(t))">{{ labels.noResults|e }}</p>
       {% endif %}
     {% else %}
-      <p>{{ labels.noResults|e }}</p>
+      <div class="listingEvents-empty bg-sage text-ink mt-xs">
+        <svg class="listingEvents-emptyIcon text-forest" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="4"/><path d="M5 18h38M15 4v9M33 4v9"/><g fill="currentColor" stroke="none"><circle cx="17" cy="27" r="1.1"/><circle cx="24" cy="27" r="1.1"/><circle cx="31" cy="27" r="1.1"/><circle cx="17" cy="34" r="1.1"/><circle cx="24" cy="34" r="1.1"/><circle cx="31" cy="34" r="1.1"/></g></svg>
+        <p class="mt-sm mb-sm">{{ labels.emptyText|default(labels.noResults)|e }}</p>
+        {% if emptyLink and (emptyLink.title or labels.emptyLinkTitle) %}
+          <a class="button button--forest" href="{{ emptyLink.url|e('esc_url') }}" {% if emptyLink.target %}target="{{ emptyLink.target|e('html_attr') }}" rel="noopener noreferrer"{% endif %}>{{ emptyLink.title|default(labels.emptyLinkTitle)|e }}</a>
+        {% endif %}
+      </div>
     {% endif %}
 
     {% if allLink %}

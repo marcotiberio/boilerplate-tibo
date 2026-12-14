@@ -11,14 +11,21 @@ namespace Flynt\Listings;
  *
  * @return array{key: string, label: string, terms: array<int, array{slug: string, name: string}>}
  */
-function getFilterGroup($taxonomy, $key, $label)
+function getFilterGroup($taxonomy, $key, $label, $order = [])
 {
+    // With $order: only these slugs, in this order, also when no post uses them yet
     $terms = get_terms([
         'taxonomy' => $taxonomy,
-        'hide_empty' => true,
+        'hide_empty' => empty($order),
+        'slug' => $order ?: '',
     ]);
     if (is_wp_error($terms)) {
         $terms = [];
+    }
+    if ($order) {
+        usort($terms, function ($a, $b) use ($order) {
+            return array_search($a->slug, $order, true) <=> array_search($b->slug, $order, true);
+        });
     }
 
     return [
