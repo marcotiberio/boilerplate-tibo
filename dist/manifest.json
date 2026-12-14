@@ -24,7 +24,7 @@
     "src": "Components/BlockVideoOembed/script.js"
   },
   "Components/BlockVideoText/script.js": {
-    "file": "assets/script-9c1467d8.js",
+    "file": "assets/script-80eb5179.js",
     "imports": [
       "_helpers-0bb72b7a.js"
     ],
@@ -39,7 +39,7 @@
     "css": [
       "assets/script-b3ce9496.css"
     ],
-    "file": "assets/script-19637985.js",
+    "file": "assets/script-26753da1.js",
     "imports": [
       "assets/main.js"
     ],
@@ -126,7 +126,7 @@
   },
   "Components/ZZZ/BlockCta/Assets/facebook.svg": {
     "file": "assets/facebook-8975c208.svg",
-    "src": "Components/ZZZ/BlockCta/Assets/linkedin.svg"
+    "src": "Components/ZZZ/BlockCta/Assets/facebook.svg"
   },
   "Components/ZZZ/BlockCta/Assets/instagram.svg": {
     "file": "assets/instagram-5bab2c82.svg",
@@ -134,7 +134,7 @@
   },
   "Components/ZZZ/BlockCta/Assets/linkedin.svg": {
     "file": "assets/facebook-8975c208.svg",
-    "src": "Components/ZZZ/BlockCta/Assets/linkedin.svg"
+    "src": "Components/ZZZ/BlockCta/Assets/facebook.svg"
   },
   "Components/ZZZ/BlockCta/Assets/logo.svg": {
     "file": "assets/logo-eeb7436e.svg",
@@ -191,7 +191,7 @@
     "src": "Components/ZZZ/HeroSliderComposite/script.js"
   },
   "Components/ZZZ/HeroVideoBackground/script.js": {
-    "file": "assets/script-80eb5179.js",
+    "file": "assets/script-9c1467d8.js",
     "imports": [
       "_helpers-0bb72b7a.js"
     ],
@@ -208,7 +208,7 @@
     "src": "Components/ZZZ/NavigationMainLogo/Assets/logo.svg"
   },
   "Components/ZZZ/ScrolltriggerComparison/script.js": {
-    "file": "assets/script-45bc609a.js",
+    "file": "assets/script-7f8c88e3.js",
     "imports": [
       "assets/main.js"
     ],
@@ -292,7 +292,7 @@
     "src": "assets/admin.js"
   },
   "assets/admin.scss": {
-    "file": "assets/admin-60164f73.css",
+    "file": "assets/admin-78804497.css",
     "isEntry": true,
     "src": "assets/admin.scss"
   },
@@ -340,17 +340,17 @@
     "file": "assets/youtube-77f3f8fd.svg",
     "src": "assets/icons/youtube.svg"
   },
-  "assets/images/footer-landscape.png": {
-    "file": "assets/footer-landscape-974e4116.png",
-    "src": "assets/images/footer-landscape.png"
+  "assets/images/footer-landscape.svg": {
+    "file": "assets/footer-landscape-2fff5e29.svg",
+    "src": "assets/images/footer-landscape.svg"
   },
   "assets/images/logo.svg": {
     "file": "assets/logo-aeeeffc1.svg",
     "src": "assets/images/logo.svg"
   },
-  "assets/images/topo-lines.png": {
-    "file": "assets/topo-lines-e292f8ea.png",
-    "src": "assets/images/topo-lines.png"
+  "assets/images/topo-lines.svg": {
+    "file": "assets/topo-lines-de7cd210.svg",
+    "src": "assets/images/topo-lines.svg"
   },
   "assets/main.js": {
     "dynamicImports": [
@@ -385,12 +385,12 @@
       "Components/ZZZ/SliderLogos/script.js",
       "Components/ZZZ/SliderQuotes/script.js"
     ],
-    "file": "assets/main-1703c145.js",
+    "file": "assets/main-e1fdabb6.js",
     "isEntry": true,
     "src": "assets/main.js"
   },
   "assets/main.scss": {
-    "file": "assets/main-c6207f1a.css",
+    "file": "assets/main-3edb7dd3.css",
     "isEntry": true,
     "src": "assets/main.scss"
   },
@@ -400,7 +400,7 @@
     "src": "assets/print.scss"
   },
   "assets/tinyMce.scss": {
-    "file": "assets/tinyMce-f6cca147.css",
+    "file": "assets/tinyMce-18947db1.css",
     "isEntry": true,
     "src": "assets/tinyMce.scss"
   },
