@@ -31,3 +31,55 @@ flynt-component[name='BlockWysiwyg'] {
     text-align: center;
   }
 }
+
+// Display style "Facts bar": forest band, facts list in columns (6 / 3 / 2)
+flynt-component[name='BlockWysiwyg'].blockWysiwyg--facts {
+  display: block;
+
+  .boxed--inner {
+    @apply max-w-content mx-auto px-sm py-md;
+    background-color: transparent !important; // overrides the inline background option
+  }
+
+  ul {
+    @apply grid grid-cols-2 gap-x-sm gap-y-sm m-0 p-0 list-none;
+
+    @screen lg {
+      @apply grid-cols-6;
+    }
+
+    @media (min-width: theme('screens.sm')) and (max-width: theme('screens.lg')) {
+      @apply grid-cols-3;
+    }
+  }
+
+  li {
+    @apply m-0 p-0 text-white;
+    font-size: 0.9375rem;
+    hyphens: auto;
+    line-height: 1.45 !important; // base list style sets line-height with !important
+    overflow-wrap: normal;
+    text-indent: 0;
+    word-break: normal;
+
+    &::before,
+    &::marker {
+      content: none;
+    }
+
+    br {
+      display: none;
+    }
+
+    // Label above the value
+    strong {
+      @apply block text-sage;
+      font-family: var(--primary-font-family, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35em;
+      text-transform: uppercase;
+    }
+  }
+}

@@ -2,7 +2,21 @@
 
 namespace Flynt\Components\BlockWysiwyg;
 
+use Flynt\Accordion;
 use Flynt\FieldVariables;
+
+// Legacy: blocks saved with the old "accordion" display style still render as an accordion
+// until `wp cbf migrate-accordions` turns them into Accordion (FAQ) blocks.
+add_filter('Flynt/addComponentData?name=BlockWysiwyg', function ($data) {
+    if (($data['options']['displayStyle'] ?? '') === 'accordion') {
+        $data['parts'] = Accordion\splitPanels($data['contentHtml'] ?? '');
+        $panels = array_merge(...array_map(function ($part) {
+            return $part['panels'] ?? [];
+        }, $data['parts'] ?: [[]]));
+        $data['faqSchema'] = Accordion\getFaqSchema($panels);
+    }
+    return $data;
+});
 
 function getACFLayout()
 {
@@ -76,6 +90,20 @@ function getACFLayout()
                 'type' => 'group',
                 'layout' => 'row',
                 'sub_fields' => [
+                    [
+                        'label' => __('Display style', 'flynt'),
+                        'instructions' => __('"Facts bar": forest band with a list of facts in columns, e.g. under a project header. Write each fact as a list item: bold label, line break, value.  For FAQs use the "Accordion (FAQ)" block.', 'flynt'),
+                        'name' => 'displayStyle',
+                        'type' => 'button_group',
+                        'choices' => [
+                            'default' => __('Default', 'flynt'),
+                            'facts' => __('Facts bar', 'flynt'),
+                        ],
+                        'default_value' => 'default',
+                        'wrapper' => [
+                            'width' => 100
+                        ],
+                    ],
                     FieldVariables\getColorBackground(),
                     [
                         'label' => __('Sticky text?', 'flynt'),

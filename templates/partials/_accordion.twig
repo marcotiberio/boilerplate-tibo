@@ -1,0 +1,33 @@
+{# Accordion: one panel open at a time (Alpine.js).
+   panels: [{ title, content }] — content is editor HTML. #}
+{% if panels %}
+  {% set accordionId = 'accordion-' ~ random() %}
+  <div class="accordion flex flex-col" x-data="{ active: null }">
+    {% for panel in panels %}
+      {% set panelId = accordionId ~ '-' ~ loop.index %}
+      <div class="accordion-panel">
+        <h3 class="!m-0">
+          <button
+            type="button"
+            class="accordion-trigger flex w-full items-center justify-between gap-sm py-sm bg-transparent border-0 px-0 cursor-pointer text-left text-current"
+            @click="active = active === {{ loop.index }} ? null : {{ loop.index }}"
+            :aria-expanded="(active === {{ loop.index }}).toString()"
+            aria-expanded="false"
+            aria-controls="{{ panelId }}">
+            <span class="accordion-title">{{ panel.title|e }}</span>
+            <span class="accordion-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div
+          id="{{ panelId }}"
+          class="accordion-content"
+          role="region"
+          x-cloak
+          x-show="active === {{ loop.index }}"
+          x-transition.opacity.duration.200ms>
+          <div class="wysiwyg pb-sm max-w-[48rem]">{{ panel.content|e('wp_kses_post') }}</div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}

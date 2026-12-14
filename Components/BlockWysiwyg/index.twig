@@ -1,6 +1,7 @@
-<flynt-component 
-  load:on="visible" 
-  name="BlockWysiwyg">
+<flynt-component
+  load:on="visible"
+  name="BlockWysiwyg"
+  {% if options.displayStyle == 'facts' %}class="blockWysiwyg--facts bg-forest text-white"{% elseif options.displayStyle == 'accordion' %}class="blockWysiwyg--accordion"{% endif %}>
   <div 
     class="boxed">
     <div 
@@ -13,7 +14,17 @@
         {% if textPosition == 'center_full' %} justify-center w-full mx-auto{% endif %}
       "
       style="background-color: {% if options.colorBackground %}{{ options.colorBackground }}{% else %}transparent{% endif %};">
-      {{ contentHtml|e('wp_kses_post') }}
+      {% if parts %}
+        {% for part in parts %}
+          {% if part.type == 'panels' %}
+            {% include 'templates/partials/_accordion.twig' with { panels: part.panels } only %}
+          {% else %}
+            {{ part.html|e('wp_kses_post') }}
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        {{ contentHtml|e('wp_kses_post') }}
+      {% endif %}
       {% if buttonLink %}
         <a 
           class="button button--outline" 
@@ -24,4 +35,7 @@
       {% endif %}
     </div>
   </div>
+  {% if faqSchema %}
+    <script type="application/ld+json">{{ faqSchema }}</script>
+  {% endif %}
 </flynt-component>

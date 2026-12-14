@@ -4,6 +4,23 @@
   <div class="content">
     {% include 'templates/partials/_heading.twig' with { label: label, title: title, description: description } only %}
 
+    {% if image %}
+      <figure class="gridSteps-figure w-full mt-0 mx-0 mb-md">
+        {% if image.post_mime_type == 'image/svg+xml' %}
+          <img class="w-full h-auto" src="{{ image.src|e('html_attr') }}" alt="{{ image.alt|e('html_attr') }}" loading="lazy">
+        {% else %}
+          <img
+            class="lazyload w-full h-auto"
+            src="{{ image.src|resize(32) }}"
+            data-srcset="{{ function('wp_get_attachment_image_srcset', image.id) }}"
+            data-sizes="auto"
+            width="{{ image.width }}"
+            height="{{ image.height }}"
+            alt="{{ image.alt|e('html_attr') }}">
+        {% endif %}
+      </figure>
+    {% endif %}
+
     {% if steps %}
       {% if options.layout == 'list' %}
         <ol class="steps steps--list flex flex-col">
@@ -13,7 +30,7 @@
               <div class="flex flex-col gap-min">
                 <h3 class="uppercase !mb-0">{{ step.title|e }}</h3>
                 {% if step.text %}
-                  <p class="!mb-0">{{ step.text|e('wp_kses_post') }}</p>
+                  <div class="wysiwyg steps-text">{{ step.text|e('wp_kses_post') }}</div>
                 {% endif %}
               </div>
             </li>
@@ -26,7 +43,7 @@
               <span class="steps-number" aria-hidden="true">{{ loop.index }}</span>
               <h3 class="uppercase !mb-0 mt-xs">{{ step.title|e }}</h3>
               {% if step.text %}
-                <p class="!mb-0">{{ step.text|e('wp_kses_post') }}</p>
+                <div class="wysiwyg steps-text">{{ step.text|e('wp_kses_post') }}</div>
               {% endif %}
             </li>
           {% endfor %}
