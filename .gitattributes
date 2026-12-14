@@ -1,2 +1,94 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Left out of GitHub's zip, which WP Pusher installs. Keeps the download small
+# enough for Hostinger to unpack within its PHP time limit.
+
+# Unused boilerplate components (never loaded)
+Components/ZZZ export-ignore
+
+# Package tests and docs
+vendor/**/tests export-ignore
+vendor/**/docs export-ignore
+vendor/**/.github export-ignore
+
+# Packages not in composer.lock and not autoloaded (leftovers), plus dev-only tools
+vendor/brick/math export-ignore
+vendor/carbonphp/carbon-doctrine-types export-ignore
+vendor/doctrine/inflector export-ignore
+vendor/doctrine/lexer export-ignore
+vendor/egulias/email-validator export-ignore
+vendor/fruitcake/php-cors export-ignore
+vendor/graham-campbell/result-type export-ignore
+vendor/guzzlehttp/guzzle export-ignore
+vendor/guzzlehttp/promises export-ignore
+vendor/guzzlehttp/psr7 export-ignore
+vendor/guzzlehttp/uri-template export-ignore
+vendor/illuminate/bus export-ignore
+vendor/illuminate/cache export-ignore
+vendor/illuminate/collections export-ignore
+vendor/illuminate/conditionable export-ignore
+vendor/illuminate/config export-ignore
+vendor/illuminate/console export-ignore
+vendor/illuminate/container export-ignore
+vendor/illuminate/contracts export-ignore
+vendor/illuminate/database export-ignore
+vendor/illuminate/encryption export-ignore
+vendor/illuminate/events export-ignore
+vendor/illuminate/filesystem export-ignore
+vendor/illuminate/http export-ignore
+vendor/illuminate/log export-ignore
+vendor/illuminate/macroable export-ignore
+vendor/illuminate/pipeline export-ignore
+vendor/illuminate/queue export-ignore
+vendor/illuminate/routing export-ignore
+vendor/illuminate/session export-ignore
+vendor/illuminate/support export-ignore
+vendor/illuminate/translation export-ignore
+vendor/illuminate/validation export-ignore
+vendor/illuminate/view export-ignore
+vendor/laravel/prompts export-ignore
+vendor/laravel/serializable-closure export-ignore
+vendor/league/flysystem export-ignore
+vendor/league/flysystem-local export-ignore
+vendor/league/mime-type-detection export-ignore
+vendor/monolog/monolog export-ignore
+vendor/nesbot/carbon export-ignore
+vendor/nunomaduro/termwind export-ignore
+vendor/phpoption/phpoption export-ignore
+vendor/psr/clock export-ignore
+vendor/psr/container export-ignore
+vendor/psr/event-dispatcher export-ignore
+vendor/psr/http-client export-ignore
+vendor/psr/http-factory export-ignore
+vendor/psr/http-message export-ignore
+vendor/psr/log export-ignore
+vendor/psr/simple-cache export-ignore
+vendor/ralouphie/getallheaders export-ignore
+vendor/ramsey/collection export-ignore
+vendor/ramsey/uuid export-ignore
+vendor/roots/acorn export-ignore
+vendor/roots/support export-ignore
+vendor/squizlabs/php_codesniffer export-ignore
+vendor/symfony/console export-ignore
+vendor/symfony/deprecation-contracts export-ignore
+vendor/symfony/error-handler export-ignore
+vendor/symfony/event-dispatcher export-ignore
+vendor/symfony/event-dispatcher-contracts export-ignore
+vendor/symfony/finder export-ignore
+vendor/symfony/http-foundation export-ignore
+vendor/symfony/http-kernel export-ignore
+vendor/symfony/mime export-ignore
+vendor/symfony/polyfill-intl-grapheme export-ignore
+vendor/symfony/polyfill-intl-idn export-ignore
+vendor/symfony/polyfill-intl-normalizer export-ignore
+vendor/symfony/polyfill-php83 export-ignore
+vendor/symfony/process export-ignore
+vendor/symfony/routing export-ignore
+vendor/symfony/service-contracts export-ignore
+vendor/symfony/string export-ignore
+vendor/symfony/translation export-ignore
+vendor/symfony/translation-contracts export-ignore
+vendor/symfony/var-dumper export-ignore
+vendor/vlucas/phpdotenv export-ignore
+vendor/voku/portable-ascii export-ignore
