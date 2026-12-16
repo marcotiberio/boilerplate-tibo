@@ -17,7 +17,7 @@
                   data-sizes="auto">
                 <div class="content-inner mt-[10px]">
                   <div class="text-body font-bold">{{ item.title }}</div>
-                  <div class="text-body font-bold text-black">{{ item.date }}</div>
+                  {% if showPostDate(item) %}<div class="text-body font-bold text-black">{{ item.date }}</div>{% endif %}
                   <div class="text-body">{{ item.intro|truncate(10) }}</div>
                   <div class="h3">→</div>
                 </div>

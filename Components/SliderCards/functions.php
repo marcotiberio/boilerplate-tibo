@@ -173,8 +173,7 @@ function getChimpanzeeCards($postCount)
             'excerpt' => truncateAtSentence($description),
             'link' => [
                 'url' => $post->link,
-                // e.g. "Mawa" → "Mawas Pate werden"
-                'title' => sprintf(__('%ss Pate werden', 'flynt'), $post->title),
+                'title' => __('Mehr & Pat:in werden', 'flynt'),
             ],
         ];
     }

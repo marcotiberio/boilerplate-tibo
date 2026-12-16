@@ -27,6 +27,16 @@ html {
 .mce-content-body {
   @apply bg-white text-black;
   @apply m-xs;
+
+  a:not([class]) {
+    @include text-link;
+  }
+
+  // The reset stretches images to full width, which blurs small sizes here.
+  img {
+    height: auto;
+    width: auto;
+  }
 }
 
 // h1,

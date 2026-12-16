@@ -73,6 +73,12 @@ h6,
       margin-bottom: 0;
     }
   }
+
+  // Editor links. Classed links (buttons) keep their own style. Colour is
+  // inherited so links stay readable on every section background.
+  a:not([class]) {
+    @include text-link;
+  }
 }
 
 @media print {

@@ -15,7 +15,7 @@
       {% endif %}
 
       <div class="max-w-[676px] mt-sm flex flex-col gap-xs">
-        {% if post.date %}
+        {% if post.date and showPostDate(post) %}
           <p class="font-body !mb-0 text-muted-black">{{ post.date('j. F Y') }}</p>
         {% endif %}
         <h1 class="font-h1 text-dark-brown">{{ post.title }}</h1>

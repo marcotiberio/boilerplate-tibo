@@ -45,7 +45,7 @@
                 {% for term in postCategories %}
                   <span class="font-bodySmall !mb-0 px-xs py-min bg-grei">{{ term }}{% if not loop.last %},{% endif %}</span>
                 {% endfor %}
-                {% if article.post.date %}
+                {% if article.post.date and showPostDate(article.post) %}
                   <span class="font-bodySmall !mb-0 px-xs py-min bg-grei">{{ article.post.date('d.m.Y') }}</span>
                 {% endif %}
                 {% if post.meta('postAuthor') %}

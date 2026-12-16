@@ -17,7 +17,7 @@
                   <span class="font-bodySmall !mb-0 px-xs py-min bg-grei">{{ term }}{% if not loop.last %},{% endif %}</span>
                 {% endfor %}
               </div>
-              {% if post.date %}
+              {% if post.date and showPostDate(post) %}
                 <div class="font-bodySmall !mb-0 px-xs py-min bg-grei">{{ post.date('d.m.Y') }}</div>
               {% endif %}
               {% if post.meta('postAuthor') %}
