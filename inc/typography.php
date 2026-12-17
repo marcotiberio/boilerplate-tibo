@@ -663,9 +663,8 @@ add_action('wp_head', function () {
         }
         
         if (!empty($headingGoogleFontsUrl)) {
-            echo "<link rel='preconnect' href='https://fonts.googleapis.com'>\n";
-            echo "<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>\n";
-            echo "<link id='flynt-heading-google-fonts' href='" . esc_url($headingGoogleFontsUrl) . "' rel='stylesheet'>\n";
+            // Served from this site, never from Google (see inc/googleFontsLocal.php).
+            \Flynt\GoogleFontsLocal\printStylesheet($headingGoogleFontsUrl, 'flynt-heading-google-fonts');
         }
     } elseif ($headingFontSource === 'custom') {
         // Load heading custom fonts via @font-face
@@ -752,17 +751,13 @@ add_action('wp_head', function () {
         }
         
         if (!empty($bodyGoogleFontsUrl)) {
-            // Only output preconnect if not already output for heading fonts
-            if ($headingFontSource !== 'google' || empty($typographyOptions['headingGoogleFontsUrl'])) {
-                echo "<link rel='preconnect' href='https://fonts.googleapis.com'>\n";
-                echo "<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>\n";
-            }
             // Only load if different from heading font URL
-            $headingGoogleFontsUrl = !empty($typographyOptions['headingGoogleFontsUrl']) 
-                ? esc_url($typographyOptions['headingGoogleFontsUrl']) 
+            $headingGoogleFontsUrl = !empty($typographyOptions['headingGoogleFontsUrl'])
+                ? esc_url($typographyOptions['headingGoogleFontsUrl'])
                 : '';
             if ($bodyGoogleFontsUrl !== $headingGoogleFontsUrl) {
-                echo "<link id='flynt-body-google-fonts' href='" . esc_url($bodyGoogleFontsUrl) . "' rel='stylesheet'>\n";
+                // Served from this site, never from Google (see inc/googleFontsLocal.php).
+                \Flynt\GoogleFontsLocal\printStylesheet($bodyGoogleFontsUrl, 'flynt-body-google-fonts');
             }
         }
     } elseif ($bodyFontSource === 'custom') {

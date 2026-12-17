@@ -74,9 +74,11 @@ h6,
     }
   }
 
-  // Editor links. Classed links (buttons) keep their own style. Colour is
-  // inherited so links stay readable on every section background.
-  a:not([class]) {
+  // Editor links. Classed links (buttons) keep their own style, except the
+  // Complianz link that reopens the cookie banner. Colour is inherited so
+  // links stay readable on every section background.
+  a:not([class]),
+  a.cmplz-show-banner {
     @include text-link;
   }
 }
